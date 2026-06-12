@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#165a4a" />
+    <title>จัดการคิวลูกค้า</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ระบบคิวประจำวัน</p>
+          <h1>จัดการคิวลูกค้า</h1>
+        </div>
+        <div class="today-box">
+          <span id="todayLabel">วันนี้</span>
+          <strong id="queueCount">0 คิว</strong>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="เมนูหลัก">
+        <button class="tab active" data-tab="queue">คิววันนี้</button>
+        <button class="tab" data-tab="history">คิวที่เสร็จแล้ว</button>
+        <button class="tab" data-tab="settings">ตั้งค่า</button>
+      </nav>
+
+      <section id="queueView" class="view active">
+        <form id="customerForm" class="panel form-panel">
+          <div class="panel-title">
+            <h2>เพิ่มลูกค้า</h2>
+            <span id="nextQueueLabel">คิวถัดไป #1</span>
+          </div>
+
+          <div class="grid two">
+            <label>
+              ชื่อลูกค้า
+              <input name="name" type="text" placeholder="เช่น คุณสมชาย" autocomplete="name" />
+            </label>
+            <label>
+              เพศ
+              <select name="gender">
+                <option value="">ไม่ระบุ</option>
+                <option value="หญิง">หญิง</option>
+                <option value="ชาย">ชาย</option>
+                <option value="อื่น ๆ">อื่น ๆ</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            ลักษณะ / รายละเอียดลูกค้า
+            <textarea name="description" rows="3" placeholder="เช่น เสื้อสีดำ มากับเพื่อน 2 คน หรือรายละเอียดอื่น ๆ"></textarea>
+          </label>
+
+          <div class="grid three">
+            <label>
+              จำนวนไม้
+              <input name="woodCount" type="number" min="0" step="1" inputmode="numeric" placeholder="0" />
+            </label>
+            <label>
+              ราคา
+              <input name="price" type="number" min="0" step="1" inputmode="decimal" placeholder="0" />
+            </label>
+            <label>
+              สถานะเริ่มต้น
+              <select name="status">
+                <option value="รอดำเนินการ">รอดำเนินการ</option>
+                <option value="ชำระเงินแล้ว">ชำระเงินแล้ว</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            หมายเหตุ
+            <input name="note" type="text" placeholder="รายละเอียดเพิ่มเติม" />
+          </label>
+
+          <button class="primary" type="submit">เพิ่มเข้าคิว</button>
+        </form>
+
+        <section class="queue-section">
+          <div class="section-header">
+            <h2>ลำดับคิวก่อนหลัง</h2>
+            <button id="newDayBtn" class="ghost" type="button">เริ่มวันใหม่</button>
+          </div>
+          <div id="queueList" class="queue-list"></div>
+        </section>
+      </section>
+
+      <section id="historyView" class="view">
+        <div class="section-header">
+          <div>
+            <h2>คิวที่ทำรายการเสร็จแล้ว</h2>
+            <p class="muted">เก็บรวมทุกคิวที่กดทำรายการเสร็จแล้ว</p>
+          </div>
+          <button id="syncAllBtn" class="ghost" type="button">ซิงก์ Google Sheet</button>
+        </div>
+        <div id="historyList" class="queue-list"></div>
+      </section>
+
+      <section id="settingsView" class="view">
+        <form id="settingsForm" class="panel">
+          <h2>ตั้งค่า Google Sheet</h2>
+          <p class="muted">
+            วาง URL จาก Google Apps Script Web App เพื่อให้แอปส่งข้อมูลคิวไปยัง Google Sheet
+          </p>
+          <label>
+            Web App URL
+            <input id="sheetUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+          </label>
+          <div class="settings-actions">
+            <button class="primary" type="submit">บันทึกการตั้งค่า</button>
+            <button id="testSyncBtn" class="ghost" type="button">ทดสอบการเชื่อมต่อ</button>
+          </div>
+          <p id="syncStatus" class="sync-status">ยังไม่ได้ตั้งค่า Google Sheet</p>
+        </form>
+
+        <section class="panel">
+          <h2>การรีเซตคิว</h2>
+          <p class="muted">
+            แอปจะเริ่มเลขคิวใหม่อัตโนมัติเมื่อเปลี่ยนวัน และคุณสามารถกดปุ่มเริ่มวันใหม่ได้เอง
+          </p>
+        </section>
+      </section>
+    </main>
+
+    <template id="queueCardTemplate">
+      <article class="queue-card">
+        <div class="card-head">
+          <div>
+            <span class="queue-no"></span>
+            <h3 class="customer-name"></h3>
+          </div>
+          <span class="status-pill"></span>
+        </div>
+        <dl class="details"></dl>
+        <div class="card-actions"></div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>

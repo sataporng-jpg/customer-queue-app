@@ -1,0 +1,17 @@
+{
+  "name": "จัดการคิวลูกค้า",
+  "short_name": "คิวลูกค้า",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f4ef",
+  "theme_color": "#165a4a",
+  "lang": "th",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
